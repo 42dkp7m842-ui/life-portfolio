@@ -8,6 +8,7 @@ import base64, json, sys
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path(os.environ.get('LP_SCREENSHOT_DIR',str(ROOT/'tests')));OUT.mkdir(parents=True,exist_ok=True)
 CSS=(ROOT/'style.css').read_text().replace('assets/hero.svg','data:image/svg+xml;base64,'+base64.b64encode((ROOT/'assets/hero.svg').read_bytes()).decode())
+CSS=CSS.replace('assets/hero.webp','data:image/webp;base64,'+base64.b64encode((ROOT/'assets/hero.webp').read_bytes()).decode())
 ICON='data:image/png;base64,'+base64.b64encode((ROOT/'assets/icon-192.png').read_bytes()).decode()
 JS=(ROOT/'app.js').read_text().replace('src="assets/icon-192.png"',f'src="{ICON}"')
 results=[]

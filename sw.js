@@ -1,5 +1,5 @@
-const CACHE='life-portfolio-v1.0.3';
-const APP=['./','./index.html','./style.css','./data.js','./app.js','./manifest.webmanifest','./assets/hero.svg','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/apple-touch-icon.png','./assets/icon-maskable.png'];
+const CACHE='life-portfolio-v1.0.4';
+const APP=['./','./index.html','./style.css','./data.js','./app.js','./manifest.webmanifest','./assets/hero.svg','./assets/hero.webp','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/apple-touch-icon.png','./assets/icon-maskable.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(APP.map(x=>new Request(x,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('life-portfolio-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;const asset=APP.some(x=>new URL(x,self.registration.scope).href===e.request.url);if(!asset&&e.request.mode!=='navigate')return;e.respondWith((async()=>{const c=await caches.open(CACHE);const cached=await c.match(e.request);if(cached)return cached;if(e.request.mode==='navigate'){const shell=await c.match('./index.html');if(shell)return shell}try{return await fetch(e.request)}catch{return Response.error()}})())});

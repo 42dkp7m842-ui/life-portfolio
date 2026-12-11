@@ -19,6 +19,13 @@ jobs:
       - run: python tests/origin_test.py | tee tests/origin-results.txt
       - run: python tests/browser_test.py
       - run: python tests/real_browser_test.py
+      - run: python tests/wait_deployment.py
+      - run: python tests/origin_test.py | tee tests/public-origin-results.txt
+        env:
+          LP_TEST_URL: https://42dkp7m842-ui.github.io/life-portfolio/
+      - run: python tests/real_browser_test.py | tee tests/public-ui-results.txt
+        env:
+          LP_TEST_URL: https://42dkp7m842-ui.github.io/life-portfolio/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
