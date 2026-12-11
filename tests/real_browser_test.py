@@ -45,6 +45,7 @@ with sync_playwright() as p:
     check('empty start without fabricated progress',page.evaluate('LP_TEST.aggregate().p') is None)
     check('59 curated suggestions',page.evaluate('LP_DATA.suggestions.length')==59)
     act('hobby-new');f('name','料理');f('category','料理・食');sel('type','目標達成型');sel('status','挑戦中');page.locator('#modal-form summary').click();f('goal','おいしく料理する');f('baseline','レシピを見て作る');submit()
+    print('CREATE_DIAGNOSTIC',json.dumps({'hobbies':st()['hobbies'],'errors':errors,'modal':page.locator('#modal-root').inner_text(),'toast':page.locator('#toast').inner_text()},ensure_ascii=False),flush=True)
     check('create hobby',len(st()['hobbies'])==1 and st()['hobbies'][0]['name']=='料理')
     act('goal-new');f('title','鶏胸肉を焼ける');f('criterion','しっかり加熱しつつ柔らかい');submit()
     tab('detail','goals');act('goal-new');f('title','味付けを調整できる');submit();page.locator('input[data-action="goal-toggle"]').first.check()
