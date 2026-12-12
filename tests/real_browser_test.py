@@ -34,7 +34,7 @@ with sync_playwright() as p:
         loc=page.locator(f'[data-action="{a}"]{more}:visible')
         (loc.last if last else loc.first).click()
     def submit():
-        page.locator('#modal-form button[type=submit]').click();page.wait_for_timeout(90)
+        page.locator('#modal-form button[type=submit]').click();page.wait_for_function("!document.querySelector('#modal-form button[type=submit]')?.disabled")
     def f(name,value,form='#modal-form'):
         loc=page.locator(f'{form} [name="{name}"]');loc.fill(value)
     def sel(name,value,form='#modal-form'):
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     check('empty start without fabricated progress',page.evaluate('LP_TEST.aggregate().p') is None)
     check('59 curated suggestions',page.evaluate('LP_DATA.suggestions.length')==59)
     act('hobby-new');f('name','料理');f('category','料理・食');sel('type','目標達成型');sel('status','挑戦中');page.locator('#modal-form summary').click();f('goal','おいしく料理する');f('baseline','レシピを見て作る');submit()
-    print('CREATE_DIAGNOSTIC',json.dumps({'hobbies':st()['hobbies'],'errors':errors,'modal':page.locator('#modal-root').inner_text(),'toast':page.locator('#toast').inner_text()},ensure_ascii=False),flush=True)
+    page.wait_for_function("LP_TEST.getState().hobbies.length===1 && LP_TEST.getState().hobbies[0].name==='料理'")
     check('create hobby',len(st()['hobbies'])==1 and st()['hobbies'][0]['name']=='料理')
     act('goal-new');f('title','鶏胸肉を焼ける');f('criterion','しっかり加熱しつつ柔らかい');submit()
     tab('detail','goals');act('goal-new');f('title','味付けを調整できる');submit();page.locator('input[data-action="goal-toggle"]').first.check()
@@ -108,6 +108,16 @@ with sync_playwright() as p:
     nav('home');page.evaluate("document.querySelector('#toast').style.display='none';window.scrollTo(0,0)");page.screenshot(path=str(OUT/'life-portfolio-dark.png'))
     for width in [320,375,390,430,768,820,1024]:
         page.set_viewport_size({'width':width,'height':900});check(f'layout width {width}',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+    nav('research');tab('research','builder')
+    page.context.grant_permissions(['clipboard-read','clipboard-write'],origin=page.evaluate('location.origin'))
+    page.locator('#prompt-preview').fill('コピー動作の確認')
+    page.context.route('https://chatgpt.com/**',lambda route:route.fulfill(status=200,content_type='text/html',body='test'))
+    with page.context.expect_page() as opened:act('research-open')
+    target=opened.value
+    target.wait_for_load_state()
+    check('ChatGPT destination without query using intercepted request',target.url=='https://chatgpt.com/')
+    target.close();page.bring_to_front()
+    check('clipboard contains edited prompt',page.evaluate('navigator.clipboard.readText()')=='コピー動作の確認')
     b.close()
 print(f'{len(results)} checks passed')
 (ROOT/'tests'/'real-results.txt').write_text('\n'.join('PASS '+x for x in results)+f'\n{len(results)} checks passed\n',encoding='utf-8')

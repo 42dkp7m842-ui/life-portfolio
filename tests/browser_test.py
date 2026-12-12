@@ -30,7 +30,7 @@ with sync_playwright() as p:
         loc=page.locator(f'[data-action="{a}"]{more}:visible')
         (loc.last if last else loc.first).click()
     def submit():
-        page.locator('#modal-form button[type=submit]').click();page.wait_for_timeout(90)
+        page.locator('#modal-form button[type=submit]').click();page.wait_for_function("!document.querySelector('#modal-form button[type=submit]')?.disabled")
     def f(name,value,form='#modal-form'):
         loc=page.locator(f'{form} [name="{name}"]');loc.fill(value)
     def sel(name,value,form='#modal-form'):
@@ -41,6 +41,7 @@ with sync_playwright() as p:
     check('empty start without fabricated progress',page.evaluate('LP_TEST.aggregate().p') is None)
     check('59 curated suggestions',page.evaluate('LP_DATA.suggestions.length')==59)
     act('hobby-new');f('name','料理');f('category','料理・食');sel('type','目標達成型');sel('status','挑戦中');page.locator('#modal-form summary').click();f('goal','おいしく料理する');f('baseline','レシピを見て作る');submit()
+    page.wait_for_function("LP_TEST.getState().hobbies.length===1 && LP_TEST.getState().hobbies[0].name==='料理'")
     check('create hobby',len(st()['hobbies'])==1 and st()['hobbies'][0]['name']=='料理')
     act('goal-new');f('title','鶏胸肉を焼ける');f('criterion','しっかり加熱しつつ柔らかい');submit()
     tab('detail','goals');act('goal-new');f('title','味付けを調整できる');submit();page.locator('input[data-action="goal-toggle"]').first.check()
