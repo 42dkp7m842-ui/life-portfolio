@@ -1,4 +1,4 @@
-const CACHE='life-portfolio-v1.0.5';
+const CACHE='life-portfolio-v1.0.6';
 const APP=['./','./index.html','./style.css','./data.js','./app.js','./manifest.webmanifest','./assets/hero.svg','./assets/hero.webp','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/apple-touch-icon.png','./assets/icon-maskable.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(APP.map(x=>new Request(x,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('life-portfolio-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
