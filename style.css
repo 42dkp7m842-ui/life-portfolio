@@ -12,3 +12,6 @@ html:not([data-theme=dark]) .card,html:not([data-theme=dark]) .quick-tile{backgr
 .research-banner{min-height:98px}
 [data-theme=dark] .btn.danger{color:#f0aaa0}
 @media(max-width:679px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}.hero{min-height:205px;padding-top:24px;background-size:auto 100%}.hero h1{font-size:20px;max-width:100%}.hero .eyebrow{font-family:var(--serif);letter-spacing:.08em}.hero:after{height:30px}}
+
+/* Category folders: use existing theme tokens and card styling. */
+.portfolio-folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.portfolio-folder{display:flex;flex-direction:column;gap:9px;min-width:0;text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%;margin:0}.portfolio-folder b{overflow-wrap:anywhere}.portfolio-folder .thumb{flex:none}.portfolio-folder .bar{width:100%}.portfolio-folder:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}@media(min-width:720px){.portfolio-folders{grid-template-columns:repeat(3,minmax(0,1fr))}}
