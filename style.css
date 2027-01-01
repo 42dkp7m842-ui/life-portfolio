@@ -33,3 +33,21 @@ h1,h2{letter-spacing:-.025em}
 .nav-btn.active{box-shadow:inset 0 -2px var(--sage-deep)}
 .tabs button{min-height:44px;border-radius:8px}
 @media(max-width:420px){.portfolio-folder{padding:11px}.portfolio-folders{gap:9px}}
+
+/* 2027-01-01 · Accessible interaction / responsive polish */
+/* Readable action states; no motion for users who request it. */
+button:enabled:active,a[role="button"]:active{filter:brightness(.92)}
+button:disabled,[aria-disabled="true"]{cursor:not-allowed}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(pointer:coarse){
+ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=hidden]),select,textarea{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){button,a,summary{transition:none!important;animation:none!important}}
+
+.quick-tile{min-height:72px;white-space:normal;line-height:1.4}
+.metrics>div{min-width:0}
+.metrics small{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.modal .form-actions{flex-wrap:wrap;gap:8px}
+.modal .form-actions button{min-height:48px;flex:1 1 120px;white-space:normal}
+.portfolio-folder b{font-size:15px;overflow-wrap:anywhere}
+@media(max-width:430px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-tile{min-height:60px;flex-direction:row;justify-content:center;gap:8px}.modal{max-height:calc(100dvh - 12px - env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
