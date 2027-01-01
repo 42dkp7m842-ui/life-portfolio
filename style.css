@@ -54,3 +54,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid cur
 
 /* Product experience · 2027-01-01 */
 .home-overlap>.section:first-child{margin:0 0 16px;background:var(--surface);color:var(--ink);padding:16px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.home-overlap>.section:first-child .grid button{min-height:48px;line-height:1.5}.hero h1{font-size:clamp(25px,6vw,36px);line-height:1.4}.home-overlap>.section:first-child .section-head h2{font-size:18px}
+
+/* Task flow refinement */
+.next-practice-card{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:12px;padding:14px;margin:16px 0}.next-practice-card p{margin:6px 0 0}.next-practice-card>div{min-width:0;flex:1 1 180px}
