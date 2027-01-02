@@ -44,7 +44,7 @@ try:
         page.evaluate('''()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,r)=>setTimeout(()=>r(Error('SW timeout')),15000))])''')
         page.wait_for_function('!!navigator.serviceWorker.controller',timeout=20000)
         check('service worker controls app',page.evaluate('!!navigator.serviceWorker.controller'))
-        check('cached app shell',page.evaluate('''async()=>{const c=await caches.open('life-portfolio-v'+LP_TEST.version);return !!(await c.match('./index.html'))&&!!(await c.match('./app.js'))&&!!(await c.match('./style.css'))}'''))
+        check('cached app shell',page.evaluate('''async()=>{const c=await caches.open('life-portfolio-v'+LP_TEST.version);return !!(await c.match('./index.html'))&&!!(await c.match('./app.js'))&&!!(await c.match('./style.css'))&&!!(await c.match('./daily-steps.js?v=1'))}'''))
         ctx.close()
         ctx,page=open_browser();page.goto(url);page.wait_for_selector('.hero')
         check('survives browser restart',page.evaluate('LP_TEST.getState().hobbies[0].name')=='公開前テスト用の趣味')
